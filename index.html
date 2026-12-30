@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWAL BROS VIDEO | RS Awal Bros A.Yani Pekanbaru</title>
+<meta name="description" content="Video layanan, fasilitas, dan edukasi kesehatan RS Awal Bros A.Yani Pekanbaru.">
+<meta property="og:title" content="AWAL BROS VIDEO">
+<meta property="og:description" content="Video layanan, fasilitas, dan edukasi kesehatan RS Awal Bros A.Yani Pekanbaru.">
+<meta property="og:type" content="website">
+<style>
+html,body{margin:0;height:100%;background:#F3F7F9;font-family:Montserrat,system-ui,sans-serif;color:#002B49}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+p{position:fixed;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<p id="ket" role="status">Memuat AWAL BROS VIDEO...</p>
+<noscript><p>Aktifkan JavaScript untuk membuka website ini.</p></noscript>
+<script>
+/* Alamat Web App. Ganti hanya bila membuat deployment baru. */
+var APLIKASI = 'https://script.google.com/macros/s/AKfycbyW7_atHH5RrtfAAyGwQ9TM6B_h6jrqDBBMYo_7QZq1Q-FHYE4mw7CI2ij4SBfLlunh-w/exec';
+
+(function () {
+  var ket = document.getElementById('ket');
+  if (!/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(APLIKASI)) { ket.textContent = 'Alamat Web App belum diisi di index.html.'; return; }
+  var minta = new URLSearchParams(location.search);
+  /* Creator Studio tidak boleh dibingkai situs lain, jadi dibuka di alamat Google. */
+  if (minta.get('page') === 'admin') { location.replace(APLIKASI + '?page=admin'); return; }
+  var f = document.createElement('iframe');
+  f.title = 'AWAL BROS VIDEO';
+  f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; web-share; screen-wake-lock';
+  f.allowFullscreen = true;
+  f.onload = function () { ket.hidden = true; ket.style.display = 'none'; };
+  f.src = APLIKASI + location.search;
+  document.body.appendChild(f);
+  /* Alamat di browser mengikuti halaman yang dibuka, sehingga dapat disalin dan dimuat ulang. */
+  addEventListener('message', function (e) {
+    if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.ab !== 1 || !e.data.p) return;
+    var q = new URLSearchParams();
+    Object.keys(e.data.p).slice(0, 12).forEach(function (k) { var v = e.data.p[k]; if (/^\w{1,20}$/.test(k) && v && k !== 'page' || (k === 'page' && v !== 'admin' && v)) q.set(k, String(v).slice(0, 200)); });
+    var s = q.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  });
+})();
+</script>
+</body>
+</html>
